@@ -1,4 +1,5 @@
-// FloodGuard app: readings, risk, river, alerts, graphs, saved history, locations
+// FloodGuard app: readings, risk, river, alerts, graphs, saved history,
+// locations and the admin panel
 
 const TICK_MS = 2000; // update every 2 seconds
 
@@ -55,6 +56,7 @@ function update() {
   Alerts.check(risk);
   Graphs.refresh();
   Locations.update(reading, risk);
+  Admin.update();
   Store.save();
 }
 
@@ -74,6 +76,7 @@ River.level = Simulator.level;
 River.targetLevel = Simulator.level;
 River.init("riverCanvas");
 Locations.init();
+Admin.init();
 update();
 setInterval(update, TICK_MS);
 

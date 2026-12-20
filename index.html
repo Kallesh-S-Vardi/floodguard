@@ -91,6 +91,43 @@
       <div id="locList"></div>
     </section>
 
+    <section class="card">
+      <p class="label">Admin Monitoring Dashboard (demo)</p>
+      <button class="btn btn-grey" id="adminToggle">⚙ Show Admin Panel</button>
+
+      <div id="adminPanel" class="hidden">
+        <p class="updated">Demo admin panel. There is no real login; secure login is future scope.</p>
+
+        <h3 class="admin-h">Alert limits</h3>
+        <p class="admin-line">Warning starts at risk <b id="warnVal">40</b></p>
+        <input type="range" id="warnRange" min="20" max="60" value="40">
+        <p class="admin-line">Danger starts at risk <b id="dangerVal">70</b></p>
+        <input type="range" id="dangerRange" min="50" max="95" value="70">
+        <button class="btn btn-grey" id="resetLimitsBtn">Reset limits</button>
+
+        <h3 class="admin-h">Scenarios</h3>
+        <button class="btn btn-scn" data-scenario="calm">Calm</button>
+        <button class="btn btn-scn" data-scenario="moderate">Moderate rain</button>
+        <button class="btn btn-scn" data-scenario="heavy">Heavy storm</button>
+        <button class="btn btn-scn" data-scenario="flood">Flood</button>
+
+        <h3 class="admin-h">All points</h3>
+        <table class="admin-table">
+          <thead>
+            <tr><th>Point</th><th>Level</th><th>Risk</th><th>Status</th></tr>
+          </thead>
+          <tbody id="adminTable"></tbody>
+        </table>
+
+        <h3 class="admin-h">System status</h3>
+        <div id="adminStatus"></div>
+
+        <h3 class="admin-h">Data</h3>
+        <button class="btn" id="exportBtn">⬇ Download CSV</button>
+        <p class="updated">Exports the saved SIMULATED history. The sim_hours column is simulated time.</p>
+      </div>
+    </section>
+
   </main>
 
   <footer>FloodGuard academic prototype • Simulated data only</footer>
@@ -104,6 +141,7 @@
   <script src="js/storage.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/locations.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/app.js"></script>
 
 </body>

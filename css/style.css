@@ -186,3 +186,37 @@ footer {
 .loc-name { font-weight: bold; font-size: 14px; }
 .loc-info { color: var(--muted); font-size: 12px; margin-top: 2px; }
 .loc-score { font-size: 20px; font-weight: bold; white-space: nowrap; }
+.admin-h { font-size: 14px; margin-top: 18px; }
+.admin-line { font-size: 13px; color: var(--muted); margin-top: 10px; }
+input[type=range] { width: 100%; margin-top: 6px; }
+.btn.btn-scn { background: #334155; }
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.admin-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: normal;
+  padding: 4px 2px;
+}
+.admin-table td {
+  padding: 6px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.st-safe { color: var(--safe); font-weight: bold; }
+.st-warning { color: var(--warning); font-weight: bold; }
+.st-danger { color: var(--danger); font-weight: bold; }
+
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+.admin-row span:first-child { color: var(--muted); }

@@ -55,10 +55,10 @@ const Alerts = {
     let next = risk.status;
 
     // Buffer of 5 points so alerts do not flicker near a limit
-    if (this.current === "danger" && next === "warning" && risk.score >= 65) {
+        if (this.current === "danger" && next === "warning" && risk.score >= RiskEngine.DANGER_AT - 5)  {
       next = "danger";
     }
-    if (this.current === "warning" && next === "safe" && risk.score >= 35) {
+    if (this.current === "warning" && next === "safe" && risk.score >= RiskEngine.WARNING_AT - 5) {
       next = "warning";
     }
 
