@@ -29,20 +29,26 @@
     <section class="grid">
       <div class="card">
         <p class="label">Water Level</p>
-        <p class="value">2.4 m</p>
+        <p class="value" id="waterLevel">-- m</p>
       </div>
       <div class="card">
         <p class="label">Rainfall (3 h)</p>
-        <p class="value">6 mm</p>
+        <p class="value" id="rain3h">-- mm</p>
       </div>
       <div class="card">
         <p class="label">Rate of Rise</p>
-        <p class="value">+0.1 m/h</p>
+        <p class="value" id="rateRise">-- m/h</p>
       </div>
       <div class="card">
         <p class="label">Location</p>
         <p class="value small">Demo River Point A</p>
       </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Simulator Controls</p>
+      <button class="btn" id="stormBtn">⛈ Start Storm</button>
+      <p class="updated" id="updated">Starting…</p>
     </section>
 
     <section class="card placeholder">
@@ -63,6 +69,9 @@
   </main>
 
   <footer>FloodGuard academic prototype • Simulated data only</footer>
+
+  <script src="js/simulator.js"></script>
+  <script src="js/app.js"></script>
 
 </body>
 </html>

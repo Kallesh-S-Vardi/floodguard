@@ -79,3 +79,14 @@ footer {
   font-size: 11px;
   padding: 10px 16px;
 }
+.btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.updated { color: var(--muted); font-size: 12px; margin-top: 8px; }
