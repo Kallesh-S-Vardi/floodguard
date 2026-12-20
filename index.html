@@ -1,12 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FloodGuard</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Hello FloodGuard</h1>
-  <p>Simulated data only.</p>
+
+  <div class="sim-banner">SIMULATED DATA – NOT REAL SENSOR READINGS</div>
+
+  <header class="topbar">
+    <div>
+      <h1>🌊 FloodGuard</h1>
+      <p class="tagline">Detect Early. Alert Faster. Protect Lives.</p>
+    </div>
+    <span class="badge badge-safe">SAFE</span>
+  </header>
+
+  <main class="container">
+
+    <section class="card status-card">
+      <p class="label">Current Flood Risk</p>
+      <p class="risk-score">24<span>/100</span></p>
+      <p class="status-text">Safe – river is within normal level</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <p class="label">Water Level</p>
+        <p class="value">2.4 m</p>
+      </div>
+      <div class="card">
+        <p class="label">Rainfall (3 h)</p>
+        <p class="value">6 mm</p>
+      </div>
+      <div class="card">
+        <p class="label">Rate of Rise</p>
+        <p class="value">+0.1 m/h</p>
+      </div>
+      <div class="card">
+        <p class="label">Location</p>
+        <p class="value small">Demo River Point A</p>
+      </div>
+    </section>
+
+    <section class="card placeholder">
+      <h2>River Simulation</h2>
+      <p>Coming in Step 5</p>
+    </section>
+
+    <section class="card placeholder">
+      <h2>History Graph</h2>
+      <p>Coming in Step 7</p>
+    </section>
+
+    <section class="card placeholder">
+      <h2>Alerts</h2>
+      <p>No active alerts</p>
+    </section>
+
+  </main>
+
+  <footer>FloodGuard academic prototype • Simulated data only</footer>
+
 </body>
 </html>

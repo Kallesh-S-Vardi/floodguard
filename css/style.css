@@ -1,0 +1,81 @@
+:root {
+  --bg: #0b1220;
+  --card: #151f33;
+  --text: #e8eefc;
+  --muted: #8fa0c0;
+  --safe: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 30px;
+}
+
+.sim-banner {
+  background: #facc15;
+  color: #1a1a1a;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 6px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+
+.topbar h1 { font-size: 22px; }
+.tagline { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+}
+.badge-safe { background: var(--safe); color: #04210f; }
+
+.container { padding: 0 16px; }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.label { color: var(--muted); font-size: 13px; }
+
+.status-card { border-left: 6px solid var(--safe); }
+.risk-score { font-size: 56px; font-weight: bold; margin: 6px 0; }
+.risk-score span { font-size: 20px; color: var(--muted); }
+.status-text { color: var(--safe); font-weight: bold; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.grid .card { margin-bottom: 0; }
+.value { font-size: 24px; font-weight: bold; margin-top: 6px; }
+.value.small { font-size: 16px; }
+.grid { margin-bottom: 14px; }
+
+.placeholder h2 { font-size: 16px; margin-bottom: 8px; }
+.placeholder p { color: var(--muted); font-size: 14px; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 10px 16px;
+}
