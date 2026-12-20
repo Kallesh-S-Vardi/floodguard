@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FloodGuard</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -122,6 +126,10 @@
         <h3 class="admin-h">System status</h3>
         <div id="adminStatus"></div>
 
+        <h3 class="admin-h">Self-test</h3>
+        <button class="btn btn-grey" id="selfTestBtn">✅ Run self-test</button>
+        <div id="selfTestResult"></div>
+
         <h3 class="admin-h">Data</h3>
         <button class="btn" id="exportBtn">⬇ Download CSV</button>
         <p class="updated">Exports the saved SIMULATED history. The sim_hours column is simulated time.</p>
@@ -142,6 +150,7 @@
   <script src="js/charts.js"></script>
   <script src="js/locations.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/selftest.js"></script>
   <script src="js/app.js"></script>
 
 </body>

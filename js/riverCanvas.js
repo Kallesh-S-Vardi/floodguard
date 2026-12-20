@@ -212,7 +212,8 @@ const River = {
       const d = this.drops[i];
       d.y += d.speed;
       d.x -= 1;
-      if (d.y > H || d.x < 0) {
+      const limit = (d.x > chL && d.x < chR) ? waterY : groundY;
+      if (d.y > limit || d.x < 0) {
         d.y = -10;
         d.x = Math.random() * W;
       }

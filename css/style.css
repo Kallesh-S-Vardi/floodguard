@@ -220,3 +220,12 @@ input[type=range] { width: 100%; margin-top: 6px; }
   font-size: 12px;
 }
 .admin-row span:first-child { color: var(--muted); }
+#selfTestResult { margin-top: 10px; }
+.test-row {
+  font-size: 12px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.test-sum { font-size: 14px; font-weight: bold; padding: 4px 0 8px; }
+.pass { color: var(--safe); }
+.fail { color: var(--danger); }
