@@ -1,8 +1,26 @@
-// FloodGuard app: shows simulator readings on the dashboard
+// FloodGuard app: shows simulator readings and risk on the dashboard
 
 const TICK_MS = 2000; // update every 2 seconds
 
-function show(reading) {
+const card = document.querySelector(".status-card");
+const badge = document.querySelector(".badge");
+const scoreEl = document.querySelector(".risk-score");
+const statusText = document.querySelector(".status-text");
+
+// Small line that explains WHY the risk is what it is
+const why = document.createElement("p");
+why.className = "why";
+card.appendChild(why);
+
+const MESSAGES = {
+  safe: "Safe – river is within normal level",
+  warning: "Warning – water is rising, stay alert",
+  danger: "Danger – flood risk is high, take action now"
+};
+
+const LABELS = { safe: "SAFE", warning: "WARNING", danger: "DANGER" };
+
+function showReading(reading) {
   document.getElementById("waterLevel").textContent =
     reading.level.toFixed(2) + " m";
   document.getElementById("rain3h").textContent =
@@ -15,8 +33,22 @@ function show(reading) {
     reading.time.toLocaleTimeString();
 }
 
+function showRisk(risk) {
+  scoreEl.innerHTML = risk.score + "<span>/100</span>";
+  statusText.textContent = MESSAGES[risk.status];
+  badge.textContent = LABELS[risk.status];
+  card.className = "card status-card " + risk.status;
+  badge.className = "badge badge-" + risk.status;
+  why.textContent =
+    "Why: water level " + risk.parts.level +
+    " • rate of rise " + risk.parts.rate +
+    " • rainfall " + risk.parts.rain + " (each out of 100)";
+}
+
 function update() {
-  show(Simulator.tick());
+  const reading = Simulator.tick();
+  showReading(reading);
+  showRisk(RiskEngine.calculate(reading));
 }
 
 update();

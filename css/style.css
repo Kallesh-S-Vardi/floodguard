@@ -90,3 +90,21 @@ footer {
   margin-top: 10px;
 }
 .updated { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.status-card.warning { border-left-color: var(--warning); }
+.status-card.danger { border-left-color: var(--danger); }
+.status-card.warning .status-text { color: var(--warning); }
+.status-card.danger .status-text { color: var(--danger); }
+
+.badge-warning { background: var(--warning); color: #2b1a00; }
+.badge-danger {
+  background: var(--danger);
+  color: #ffffff;
+  animation: pulse 1s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+.why { color: var(--muted); font-size: 12px; margin-top: 8px; }
