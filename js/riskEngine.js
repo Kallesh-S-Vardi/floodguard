@@ -18,9 +18,12 @@ const RiskEngine = {
     return Math.max(0, Math.min(100, percent));
   },
 
-  calculate(reading) {
-    const level = this.normalize(
-      reading.level, Simulator.BASE_LEVEL, Simulator.BANK_HEIGHT);
+  // limits is optional: { base, bank } for a different river point
+  calculate(reading, limits) {
+    const base = limits ? limits.base : Simulator.BASE_LEVEL;
+    const bank = limits ? limits.bank : Simulator.BANK_HEIGHT;
+
+    const level = this.normalize(reading.level, base, bank);
     const rate = this.normalize(reading.rate, 0, this.MAX_RATE);
     const rain = this.normalize(reading.rain3h, 0, this.MAX_RAIN_3H);
 

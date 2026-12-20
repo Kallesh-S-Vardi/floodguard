@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FloodGuard</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -81,17 +82,28 @@
       <p class="updated" id="graphNote"></p>
     </section>
 
+    <section class="card">
+      <p class="label">Location Monitoring (simulated demo points)</p>
+      <p class="updated" id="locSummary"></p>
+      <div class="map-box"><div id="map"></div></div>
+      <button class="btn" id="locateBtn">📍 Use my location</button>
+      <p class="updated" id="locNote"></p>
+      <div id="locList"></div>
+    </section>
+
   </main>
 
   <footer>FloodGuard academic prototype • Simulated data only</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/simulator.js"></script>
   <script src="js/riskEngine.js"></script>
   <script src="js/riverCanvas.js"></script>
   <script src="js/alerts.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/locations.js"></script>
   <script src="js/app.js"></script>
 
 </body>
