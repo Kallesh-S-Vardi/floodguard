@@ -1,4 +1,4 @@
-// FloodGuard app: shows simulator readings and risk on the dashboard
+// FloodGuard app: shows simulator readings, risk and river on the dashboard
 
 const TICK_MS = 2000; // update every 2 seconds
 
@@ -47,13 +47,24 @@ function showRisk(risk) {
 
 function update() {
   const reading = Simulator.tick();
+  const risk = RiskEngine.calculate(reading);
   showReading(reading);
-  showRisk(RiskEngine.calculate(reading));
+  showRisk(risk);
+  River.update(reading, risk);
 }
 
+River.init("riverCanvas");
 update();
 setInterval(update, TICK_MS);
 
 document.getElementById("stormBtn").addEventListener("click", function () {
   Simulator.startStorm();
+});
+
+// Testing button: jumps the SIMULATED river close to the bank
+document.getElementById("floodBtn").addEventListener("click", function () {
+  Simulator.level = 5.2;
+  Simulator.startStorm();
+  Simulator.rainTarget = 45;
+  Simulator.stormTicksLeft = 40;
 });
