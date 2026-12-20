@@ -55,6 +55,7 @@
       <p class="label">Simulator Controls</p>
       <button class="btn" id="stormBtn">⛈ Start Storm</button>
       <button class="btn" id="floodBtn">🌊 Flood Demo</button>
+      <button class="btn btn-grey" id="clearBtn">Clear History</button>
       <p class="updated" id="updated">Starting…</p>
     </section>
 
@@ -66,19 +67,31 @@
       <div id="alertList"></div>
     </section>
 
-    <section class="card placeholder">
-      <h2>History Graph</h2>
-      <p>Coming in Step 7</p>
+    <section class="card">
+      <p class="label">Historical Data (simulated)</p>
+      <div class="tabs">
+        <button class="tab active" data-mode="level">Water Level</button>
+        <button class="tab" data-mode="rain">Rainfall</button>
+        <button class="tab" data-mode="risk">Risk</button>
+      </div>
+      <div class="chart-box">
+        <canvas id="historyChart"></canvas>
+      </div>
+      <p class="updated" id="graphStats"></p>
+      <p class="updated" id="graphNote"></p>
     </section>
 
   </main>
 
   <footer>FloodGuard academic prototype • Simulated data only</footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/simulator.js"></script>
   <script src="js/riskEngine.js"></script>
   <script src="js/riverCanvas.js"></script>
   <script src="js/alerts.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
   <script src="js/app.js"></script>
 
 </body>

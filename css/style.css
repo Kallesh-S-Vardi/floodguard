@@ -153,3 +153,16 @@ footer {
 .alert-item p { font-size: 13px; margin-top: 6px; }
 .alert-item .alert-action { color: var(--muted); }
 #alertList .none { color: var(--muted); font-size: 13px; margin-top: 10px; }
+.tabs { display: flex; gap: 8px; margin-top: 10px; }
+.tab {
+  flex: 1;
+  background: #1e293b;
+  color: var(--muted);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.tab.active { background: #2563eb; color: #ffffff; }
+.chart-box { position: relative; height: 230px; margin-top: 12px; }

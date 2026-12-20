@@ -1,4 +1,4 @@
-// FloodGuard app: shows simulator readings, risk, river and alerts
+// FloodGuard app: readings, risk, river, alerts, graphs and saved history
 
 const TICK_MS = 2000; // update every 2 seconds
 
@@ -48,10 +48,13 @@ function showRisk(risk) {
 function update() {
   const reading = Simulator.tick();
   const risk = RiskEngine.calculate(reading);
+  reading.score = risk.score;   // keep the score for the history graph
   showReading(reading);
   showRisk(risk);
   River.update(reading, risk);
   Alerts.check(risk);
+  Graphs.refresh();
+  Store.save();
 }
 
 // Needed for phone notifications (does nothing in the Spck preview)
@@ -59,7 +62,15 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function () {});
 }
 
+// Start-up: bring back saved history (if any), then start everything
+Store.load();
 Alerts.init();
+if (Alerts.current !== "safe") {
+  Alerts.showBanner(Alerts.current, Alerts.TEXT[Alerts.current]);
+}
+Graphs.init("historyChart");
+River.level = Simulator.level;
+River.targetLevel = Simulator.level;
 River.init("riverCanvas");
 update();
 setInterval(update, TICK_MS);
@@ -74,4 +85,10 @@ document.getElementById("floodBtn").addEventListener("click", function () {
   Simulator.startStorm();
   Simulator.rainTarget = 45;
   Simulator.stormTicksLeft = 40;
+});
+
+// Deletes saved history and starts fresh
+document.getElementById("clearBtn").addEventListener("click", function () {
+  Store.clear();
+  location.reload();
 });
