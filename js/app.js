@@ -1,4 +1,4 @@
-// FloodGuard app: shows simulator readings, risk and river on the dashboard
+// FloodGuard app: shows simulator readings, risk, river and alerts
 
 const TICK_MS = 2000; // update every 2 seconds
 
@@ -51,8 +51,15 @@ function update() {
   showReading(reading);
   showRisk(risk);
   River.update(reading, risk);
+  Alerts.check(risk);
 }
 
+// Needed for phone notifications (does nothing in the Spck preview)
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+}
+
+Alerts.init();
 River.init("riverCanvas");
 update();
 setInterval(update, TICK_MS);

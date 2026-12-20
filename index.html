@@ -9,6 +9,7 @@
 <body>
 
   <div class="sim-banner">SIMULATED DATA – NOT REAL SENSOR READINGS</div>
+  <div id="alertBanner" class="alert-banner hidden"></div>
 
   <header class="topbar">
     <div>
@@ -57,14 +58,17 @@
       <p class="updated" id="updated">Starting…</p>
     </section>
 
-    <section class="card placeholder">
-      <h2>History Graph</h2>
-      <p>Coming in Step 7</p>
+    <section class="card">
+      <p class="label">Early Warning Alerts</p>
+      <button class="btn" id="enableAlertsBtn">🔔 Enable Alerts</button>
+      <button class="btn btn-grey" id="testAlertBtn">Test Alert</button>
+      <p class="updated" id="alertStatus"></p>
+      <div id="alertList"></div>
     </section>
 
     <section class="card placeholder">
-      <h2>Alerts</h2>
-      <p>No active alerts</p>
+      <h2>History Graph</h2>
+      <p>Coming in Step 7</p>
     </section>
 
   </main>
@@ -74,6 +78,7 @@
   <script src="js/simulator.js"></script>
   <script src="js/riskEngine.js"></script>
   <script src="js/riverCanvas.js"></script>
+  <script src="js/alerts.js"></script>
   <script src="js/app.js"></script>
 
 </body>

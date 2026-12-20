@@ -120,3 +120,36 @@ footer {
   margin-left: 8px;
   background: #dc2626;
 }
+.alert-banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 10px 14px;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+}
+.alert-banner.warning { background: var(--warning); color: #2b1a00; }
+.alert-banner.danger {
+  background: var(--danger);
+  color: #ffffff;
+  animation: pulse 1s infinite;
+}
+.hidden { display: none; }
+
+.btn.btn-grey { background: #475569; }
+
+.alert-item {
+  border-left: 5px solid var(--safe);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+.alert-item.warning { border-left-color: var(--warning); }
+.alert-item.danger { border-left-color: var(--danger); }
+.alert-title { font-weight: bold; font-size: 14px; }
+.alert-time { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.alert-item p { font-size: 13px; margin-top: 6px; }
+.alert-item .alert-action { color: var(--muted); }
+#alertList .none { color: var(--muted); font-size: 13px; margin-top: 10px; }
